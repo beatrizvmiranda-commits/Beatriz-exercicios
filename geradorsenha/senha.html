@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerador de Senha</title>
+</head>
+<body>
+
+  <h2>Gerador de Senha</h2>
+  <button id="btn">Gerar Senha</button>
+  <p id="resultado"></p>
+
+  <script>
+    const btn = document.querySelector("#btn");
+    const resultado = document.querySelector("#resultado");
+
+    btn.addEventListener("click", () => {
+      const letras = "abcdefghijklmnopqrstuvwxyz".split("");
+      const numeros = "0123456789".split("");
+      const simbolos = ["@", "#", "$", "%", "&"];
+
+      const tudo = [...letras, ...numeros, ...simbolos];
+
+      let senha = "";
+
+      for (let i = 0; i < 8; i++) {
+        senha += tudo[Math.floor(Math.random() * tudo.length)];
+      }
+
+      resultado.textContent = senha;
+      console.log(senha);
+    });
+  </script>
+
+</body>
+</html>

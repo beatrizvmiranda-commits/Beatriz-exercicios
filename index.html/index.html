@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Tarefas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    input {
+      padding: 8px;
+      width: 250px;
+    }
+    button {
+      padding: 8px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    li {
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Lista de Tarefas</h1>
+
+  <input type="text" id="tarefaInput" placeholder="Digite uma tarefa">
+
+  <br><br>
+
+  <button onclick="adicionarTarefa()">Adicionar</button>
+  <button onclick="listarTarefas()">Listar</button>
+  <button onclick="limparTudo()">Limpar Tudo</button>
+
+  <ul id="listaTarefas"></ul>
+
+  <script>
+    function obterTarefas() {
+      return JSON.parse(localStorage.getItem("tarefas")) || [];
+    }
+
+    function salvarTarefas(tarefas) {
+      localStorage.setItem("tarefas", JSON.stringify(tarefas));
+    }
+
+    function adicionarTarefa() {
+      const input = document.getElementById("tarefaInput");
+      const texto = input.value.trim();
+
+      if (texto === "") return;
+
+      const tarefas = obterTarefas();
+      tarefas.push(texto);
+      salvarTarefas(tarefas);
+
+      input.value = "";
+      listarTarefas();
+    }
+
+    function listarTarefas() {
+      const lista = document.getElementById("listaTarefas");
+      lista.innerHTML = "";
+
+      const tarefas = obterTarefas();
+
+      tarefas.forEach((tarefa, index) => {
+        const li = document.createElement("li");
+        li.textContent = tarefa;
+
+        const btn = document.createElement("button");
+        btn.textContent = "Remover";
+        btn.onclick = () => removerTarefa(index);
+
+        li.appendChild(btn);
+        lista.appendChild(li);
+      });
+    }
+
+    function removerTarefa(index) {
+      const tarefas = obterTarefas();
+      tarefas.splice(index, 1);
+      salvarTarefas(tarefas);
+      listarTarefas();
+    }
+
+    function limparTudo() {
+      localStorage.removeItem("tarefas");
+      listarTarefas();
+    }
+
+    // Carrega automaticamente ao abrir
+    listarTarefas();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Combo Aleatório</title>
+</head>
+<body>
+
+  <h2>Gerador de Combo</h2>
+  <button id="btn">Gerar Combo</button>
+  <p id="resultado"></p>
+
+  <script>
+    const btn = document.querySelector("#btn");
+    const resultado = document.querySelector("#resultado");
+
+    function sorteio(array) {
+      return array[Math.floor(Math.random() * array.length)];
+    }
+
+    btn.addEventListener("click", () => {
+      const paes = ["Pão francês", "Pão integral", "Brioche"];
+      const carnes = ["Carne bovina", "Frango", "Hambúrguer"];
+      const queijos = ["Mussarela", "Cheddar", "Prato"];
+      const bebidas = ["Refrigerante", "Suco", "Água"];
+
+      resultado.innerHTML = `
+        ${sorteio(paes)} com ${sorteio(carnes)},<br>
+        Queijo ${sorteio(queijos)} e Bebida ${sorteio(bebidas)}
+      `;
+
+      console.log(resultado.textContent);
+    });
+  </script>
+
+</body>
+</html>

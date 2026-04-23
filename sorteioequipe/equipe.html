@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorteio de Equipes</title>
+</head>
+<body>
+
+  <h2>Sorteio de Equipes</h2>
+  <button id="btn">Sortear</button>
+  <p id="resultado"></p>
+
+  <script>
+    const btn = document.querySelector("#btn");
+    const resultado = document.querySelector("#resultado");
+
+    btn.addEventListener("click", () => {
+      const nomes = [
+        "Ana","Bruno","Carlos","Daniel","Eduardo",
+        "Fernanda","Gabriel","Helena","Igor","Juliana"
+      ];
+
+      let embaralhado = [...nomes];
+      embaralhado.sort(() => Math.random() - 0.5);
+
+      const equipeA = embaralhado.slice(0, 5);
+      const equipeB = embaralhado.slice(5, 10);
+
+      resultado.innerHTML = `
+        Equipe A: ${equipeA.join(", ")} <br>
+        Equipe B: ${equipeB.join(", ")}
+      `;
+
+      console.log(equipeA, equipeB);
+    });
+  </script>
+
+</body>
+</html>

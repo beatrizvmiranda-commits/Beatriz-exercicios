@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Personagem</title>
+</head>
+<body>
+
+  <h2>Gerador de Personagem</h2>
+  <button id="btn">Gerar</button>
+  <p id="resultado"></p>
+
+  <script>
+    const btn = document.querySelector("#btn");
+    const resultado = document.querySelector("#resultado");
+
+    function sorteio(array) {
+      return array[Math.floor(Math.random() * array.length)];
+    }
+
+    btn.addEventListener("click", () => {
+      const classes = ["Guerreiro", "Mago", "Arqueiro"];
+      const armas = ["Espada", "Cajado", "Arco"];
+      const poderes = ["Invisibilidade", "Fogo", "Gelo"];
+
+      resultado.innerHTML = `
+        ${sorteio(classes)} com ${sorteio(armas)}<br>
+        Poder: ${sorteio(poderes)}
+      `;
+
+      console.log(resultado.textContent);
+    });
+  </script>
+
+</body>
+</html>
